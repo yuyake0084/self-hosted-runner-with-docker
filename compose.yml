@@ -1,0 +1,14 @@
+services:
+  runner:
+    container_name: actions-runner
+    image: yuyake0084/self-hosted-runner-with-docker:latest
+    platform: linux/x86_64
+    privileged: true
+    build:
+      context: .
+      dockerfile: Dockerfile
+      network: host
+    environment:
+      - REPOSITORY=yuyake0084/self-hosted-runner-with-docker
+    env_file:
+      - .env
